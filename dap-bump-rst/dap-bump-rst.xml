@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!DOCTYPE service_bundle SYSTEM "/usr/share/lib/xml/dtd/service_bundle.dtd.1">
+<service_bundle type="manifest" name="dap/bump-rst" >
+    <service name="dap/bump-rst" type="service" version="1" >
+        <create_default_instance enabled="true" />
+        <dependency name="dep0" grouping="require_all" restart_on="error" type="service" >
+            <service_fmri value="svc:/milestone/multi-user:default" />
+        </dependency>
+        <exec_method type="method" name="start" exec="ipadm set-prop -t -p _rst_sent_rate=100000 tcp" timeout_seconds="30"/>
+        <exec_method type="method" name="stop" exec=":true" timeout_seconds="30"/>
+            <property_group name='startd' type='framework'>
+      <propval name='duration' type='astring' value='transient'/>
+    </property_group>
+        <template>
+      <common_name>
+        <loctext xml:lang='C'>bumps allowed incoming RST rate</loctext>
+      </common_name>
+      <description>
+        <loctext xml:lang='C'>This service bumps the rate of allowed RST packets incoming before triggering DoS protection.  This is intended to keep the Omicron test suite from running into this behavior when it attempts to connect to services on localhost that are not running.</loctext>
+      </description>
+    </template>
+    </service>
+</service_bundle>
